@@ -150,20 +150,37 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .bolha--esq { left: var(--x); }
 .bolha--dir { right: var(--x); }
 .selo {
-  display: block; padding: 12px 18px; border-radius: 999px;
+  display: block; padding: 21px 20px 14px; border-radius: 999px;
   background: rgba(6,42,58,.55); color: #fff; font-size: 14px; font-weight: 600;
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  box-shadow: 0 10px 30px rgba(3,24,36,.18);
+  /* A bolha é recortada por uma máscara: cristas de onda na borda de cima,
+     uma marolinha leve na de baixo e o miolo liso entre elas. */
+  --marola-topo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 12'%3E%3Cpath d='M0 10C8 10 12 1 20 1c6 0 8 5 10 7s4 2 6 2V12H0Z'/%3E%3C/svg%3E");
+  --marola-base: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 6'%3E%3Cpath d='M0 3C4.7.6 9.3.6 14 3s9.3 2.4 14 0V0H0Z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--marola-topo) 0 0 / 36px 12px repeat-x,
+                linear-gradient(#000, #000) 0 12px / 100% calc(100% - 18px) no-repeat,
+                var(--marola-base) 0 100% / 28px 6px repeat-x;
+          mask: var(--marola-topo) 0 0 / 36px 12px repeat-x,
+                linear-gradient(#000, #000) 0 12px / 100% calc(100% - 18px) no-repeat,
+                var(--marola-base) 0 100% / 28px 6px repeat-x;
 }
+/* As ondas correm: as de cima para a direita, a marolinha de baixo para a esquerda. */
+.bolha.visivel .selo { animation: boiar 6s ease-in-out infinite, marola 3.2s linear infinite; }
+@keyframes marola {
+  to {
+    -webkit-mask-position: 36px 0, 0 12px, -28px 100%;
+            mask-position: 36px 0, 0 12px, -28px 100%;
+  }
+}
+
 /* Entrada: sobe e cresce um pouco; depois boia devagar. */
 .js .bolha {
   opacity: 0; transform: translateY(18px) scale(.9);
   transition: opacity .6s ease, transform .8s cubic-bezier(.2,.9,.25,1.25);
 }
 .js .bolha.visivel { opacity: 1; transform: none; }
-.bolha.visivel .selo { animation: boiar 6s ease-in-out infinite; }
-.bolha:nth-child(2n) .selo { animation-duration: 7s; animation-delay: -2s; }
-.bolha:nth-child(3n) .selo { animation-duration: 5.5s; animation-delay: -4s; }
+.bolha:nth-child(2n) .selo { animation-duration: 7s, 3.8s; animation-delay: -2s, -1s; }
+.bolha:nth-child(3n) .selo { animation-duration: 5.5s, 2.8s; animation-delay: -4s, -2s; }
 @keyframes boiar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @media (prefers-reduced-motion: reduce) {
   .js .bolha { transform: none; transition: opacity .4s ease; }
@@ -294,7 +311,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   .oficina__foto { min-height: 680px; }
   .bolhas { --topo: 90px; --base: 150px; }
   .bolha { --x: 16px !important; }
-  .selo { font-size: 13px; padding: 10px 15px; }
+  .selo { font-size: 13px; padding: 19px 16px 12px; }
   .shaper { grid-template-columns: minmax(0, 1fr); gap: 48px; }
   .chamada { min-height: 640px; margin-top: -110px; padding-top: 160px; }
 }
