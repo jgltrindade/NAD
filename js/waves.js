@@ -8,6 +8,7 @@
  *  - [data-borda-onda]        borda esquerda em onda, bem sutil (#clip-borda)
  *  - .onda[data-grade]        a grade da seção de baixo também aparece na onda da frente
  *  - .prancheta               as linhas do desenho se traçam quando ela aparece
+ *  - .bolha                   bolhas de texto da oficina aparecem conforme a página desce
  *
  * Cada onda é a soma de duas senoides cujas amplitudes "respiram" com o tempo,
  * então a altura muda enquanto a onda corre. Só anima o que está visível e
@@ -181,6 +182,29 @@
     pranchetas.forEach(function (p) { ioPrancheta.observe(p); });
   } else {
     pranchetas.forEach(function (p) { p.classList.add("visivel"); });
+  }
+
+  // Bolhas de texto da oficina: cada uma aparece quando entra na tela, conforme a
+  // página desce. Se várias entram juntas, aparecem em sequência.
+  var bolhas = document.querySelectorAll(".bolha");
+  var fila = [], soltando = false;
+  function soltarFila() {
+    if (!fila.length) { soltando = false; return; }
+    soltando = true;
+    fila.shift().classList.add("visivel");
+    setTimeout(soltarFila, 160);
+  }
+  if ("IntersectionObserver" in window) {
+    var ioBolhas = new IntersectionObserver(function (entradas) {
+      entradas
+        .filter(function (e) { return e.isIntersecting; })
+        .sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; })
+        .forEach(function (e) { ioBolhas.unobserve(e.target); fila.push(e.target); });
+      if (!soltando) soltarFila();
+    }, { rootMargin: "0px 0px -12% 0px" });
+    bolhas.forEach(function (b) { ioBolhas.observe(b); });
+  } else {
+    bolhas.forEach(function (b) { b.classList.add("visivel"); });
   }
 
   // Animação: só o que está na tela

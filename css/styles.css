@@ -141,10 +141,33 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 
 .oficina__foto { flex: 1 1 520px; position: relative; min-height: 640px; margin: 0; clip-path: url(#clip-borda); }
 .oficina__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
+/* Bolhas de texto sobre a foto. --y vai de 0 (logo abaixo da onda de cima) a 1 (logo acima da onda de baixo). */
+.bolhas { list-style: none; margin: 0; padding: 0; --topo: calc(var(--onda) + 60px); --base: 210px; }
+.bolha {
+  position: absolute; top: calc(var(--topo) + var(--y) * (100% - var(--topo) - var(--base)));
+  max-width: calc(100% - 32px);
+}
+.bolha--esq { left: var(--x); }
+.bolha--dir { right: var(--x); }
 .selo {
-  position: absolute; left: 56px; top: calc(var(--onda) + 120px); margin: 0; padding: 12px 18px; border-radius: 999px;
+  display: block; padding: 12px 18px; border-radius: 999px;
   background: rgba(6,42,58,.55); color: #fff; font-size: 14px; font-weight: 600;
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(3,24,36,.18);
+}
+/* Entrada: sobe e cresce um pouco; depois boia devagar. */
+.js .bolha {
+  opacity: 0; transform: translateY(18px) scale(.9);
+  transition: opacity .6s ease, transform .8s cubic-bezier(.2,.9,.25,1.25);
+}
+.js .bolha.visivel { opacity: 1; transform: none; }
+.bolha.visivel .selo { animation: boiar 6s ease-in-out infinite; }
+.bolha:nth-child(2n) .selo { animation-duration: 7s; animation-delay: -2s; }
+.bolha:nth-child(3n) .selo { animation-duration: 5.5s; animation-delay: -4s; }
+@keyframes boiar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) {
+  .js .bolha { transform: none; transition: opacity .4s ease; }
+  .bolha.visivel .selo { animation: none; }
 }
 
 /* ---------- 3. Pranchas: prancheta do shaper ---------- */
@@ -268,8 +291,10 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   :root { --onda: 110px; }
   .oficina { min-height: 0; }
   .oficina__texto { padding: 88px var(--gutter) 48px; }
-  .oficina__foto { min-height: 420px; }
-  .selo { left: var(--gutter); top: 84px; }
+  .oficina__foto { min-height: 680px; }
+  .bolhas { --topo: 90px; --base: 150px; }
+  .bolha { --x: 16px !important; }
+  .selo { font-size: 13px; padding: 10px 15px; }
   .shaper { grid-template-columns: minmax(0, 1fr); gap: 48px; }
   .chamada { min-height: 640px; margin-top: -110px; padding-top: 160px; }
 }
