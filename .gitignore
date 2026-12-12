@@ -1,0 +1,9 @@
+# Configuração local do Claude Code
+.claude/
+
+# Print da bio do Instagram, usado só como referência para o texto
+assets/bio-instagram.png
+
+# Sistema
+Thumbs.db
+.DS_Store

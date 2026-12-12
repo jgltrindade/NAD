@@ -1,0 +1,290 @@
+/* NAD · Pranchas artesanais — direção "Maré" */
+
+:root {
+  --navy: #062a3a;
+  --navy-2: #0b3a4d;
+  --espuma: #f3f8f7;
+  --coral: #ff6b4a;
+  --coral-ink: #1a0a05;
+  --teal: #0b7a86;
+  --aqua: #7fe0d6;
+  --texto: #2c4a56;
+  --texto-suave: #4a6670;
+  --texto-claro: #b9d5d8;
+  --max: 1240px;
+  --gutter: clamp(20px, 4vw, 24px);
+  --onda: 160px;           /* altura da faixa das ondas entre seções */
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --grade: linear-gradient(rgba(127,224,214,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(127,224,214,.07) 1px, transparent 1px);
+  --sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Instrument Serif", Georgia, serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--navy);
+  background: var(--espuma);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--navy); }
+a:hover { color: var(--coral); }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 6px; }
+
+em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+
+.defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.skip {
+  position: absolute; left: 16px; top: -60px; z-index: 100;
+  background: #fff; color: var(--navy); padding: 12px 18px; border-radius: 999px; font-weight: 600;
+}
+.skip:focus { top: 16px; }
+
+.container { max-width: var(--max); margin: 0 auto; }
+
+/* ---------- Tipografia comum ---------- */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin: 0 0 16px; font-size: 14px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal);
+}
+.eyebrow--claro { color: #fff; margin-bottom: 20px; }
+
+.titulo {
+  margin: 0 0 28px; font-weight: 700;
+  font-size: clamp(36px, 4.4vw, 60px); line-height: 1.02; letter-spacing: -0.03em;
+}
+
+/* ---------- Botões ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  min-height: 48px; padding: 16px 28px; border-radius: 999px;
+  font-weight: 600; font-size: 17px; text-decoration: none; line-height: 1.1;
+  transition: transform .2s ease, background-color .2s ease, color .2s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn--coral { background: var(--coral); color: var(--coral-ink); }
+.btn--coral:hover { background: #ff8366; color: var(--coral-ink); }
+.btn--white { background: #fff; color: var(--navy); }
+.btn--white:hover { color: var(--navy); background: #e9f6f5; }
+.btn--navy { background: var(--navy); color: #fff; }
+.btn--navy:hover { color: #fff; background: var(--navy-2); }
+.btn--contorno { color: #fff; border: 1.5px solid rgba(255,255,255,.6); }
+.btn--contorno:hover { color: #fff; border-color: #fff; }
+.btn--sm { min-height: 44px; padding: 12px 20px; font-size: 15px; }
+.btn--lg { padding: 20px 32px; font-size: 18px; font-weight: 700; }
+
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+/* ---------- Ondas entre seções (desenhadas por js/waves.js) ---------- */
+.onda {
+  position: absolute; left: 0; right: 0; bottom: -1px; height: var(--onda);
+  pointer-events: none; z-index: 3;
+}
+.onda svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* ---------- Cabeçalho ---------- */
+.topo { position: absolute; top: 0; left: 0; right: 0; z-index: 20; padding: 24px var(--gutter); }
+.nav {
+  max-width: var(--max); margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.nav__logo { display: flex; }
+.nav__logo img { height: 40px; width: auto; }
+.nav__pill {
+  display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px;
+  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+}
+.nav__link {
+  color: #fff; text-decoration: none; font-size: 15px; font-weight: 500;
+  padding: 12px 18px; border-radius: 999px;
+}
+.nav__link:hover { color: #fff; background: rgba(255,255,255,.14); }
+
+/* ---------- 1. Hero ---------- */
+.hero {
+  position: relative; min-height: max(720px, min(100svh, 940px));
+  display: flex; align-items: center; color: #fff;
+  padding: 140px var(--gutter) calc(var(--onda) + 60px);
+}
+.hero__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+.hero__veu {
+  position: absolute; inset: 0;
+  background: linear-gradient(100deg, rgba(3,24,36,.82) 0%, rgba(3,24,36,.55) 42%, rgba(3,24,36,.05) 75%);
+}
+.hero__conteudo { position: relative; max-width: var(--max); width: 100%; margin: 0 auto; }
+.hero__titulo {
+  margin: 0; max-width: 760px; font-weight: 700;
+  font-size: clamp(46px, 7.4vw, 108px); line-height: .96; letter-spacing: -0.035em;
+}
+.hero__texto { margin: 28px 0 36px; max-width: 520px; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.6; color: #e4f1f3; }
+
+/* ---------- 2. A oficina ---------- */
+.oficina { position: relative; display: flex; flex-wrap: wrap; align-items: stretch; min-height: 900px; }
+.oficina__texto {
+  flex: 1 1 560px; padding: 120px 64px calc(var(--onda) + 80px) max(var(--gutter), calc((100vw - var(--max)) / 2));
+}
+.oficina__texto p { margin: 0 0 18px; font-size: 18px; line-height: 1.7; color: var(--texto); max-width: 560px; }
+.numeros { display: flex; flex-wrap: wrap; gap: 40px; margin: 40px 0 0; }
+.numeros dt { font-size: 48px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.numeros dd { margin: 0; font-size: 14px; color: var(--texto-suave); }
+
+.oficina__foto { flex: 1 1 520px; position: relative; min-height: 640px; margin: 0; clip-path: url(#clip-borda); }
+.oficina__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
+.selo {
+  position: absolute; left: 56px; top: calc(var(--onda) + 120px); margin: 0; padding: 12px 18px; border-radius: 999px;
+  background: rgba(6,42,58,.55); color: #fff; font-size: 14px; font-weight: 600;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+
+/* ---------- 3. Pranchas: prancheta do shaper ---------- */
+.grade-shaper { background-image: var(--grade); background-size: 40px 40px; }
+/* A grade também aparece na onda de cima: a camada da frente da onda recorta esta camada (js/waves.js).
+   O deslocamento alinha as linhas com as da seção de baixo. */
+.onda__grade {
+  position: absolute; inset: 0; background-image: var(--grade); background-size: 40px 40px;
+  background-position: 0 calc(var(--onda) - 1px);
+}
+
+.pranchas {
+  position: relative; background-color: var(--navy); color: #eaf6f5;
+  padding: 72px var(--gutter) calc(var(--onda) + 60px);
+}
+.shaper { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 72px; align-items: center; }
+.eyebrow--aqua { color: var(--aqua); }
+.pranchas .titulo { color: #fff; margin: 0; }
+.pranchas .titulo em { color: var(--aqua); }
+.shaper__intro { margin: 22px 0 30px; font-size: 17px; line-height: 1.65; color: var(--texto-claro); }
+.shaper__lista { list-style: none; margin: 0 0 32px; padding: 0; }
+.shaper__lista li:last-child .shaper__item { border-bottom: 1px solid rgba(255,255,255,.16); }
+.shaper__item {
+  display: grid; grid-template-columns: 48px 1fr 46px; gap: 16px; align-items: center;
+  padding: 22px 0; border-top: 1px solid rgba(255,255,255,.16); text-decoration: none; color: #eaf6f5;
+}
+.shaper__item:hover { color: #eaf6f5; }
+.shaper__item h3 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.02em; color: #fff; transition: color .25s ease; }
+.shaper__item p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--texto-claro); }
+.shaper__n { font-family: var(--mono); font-size: 14px; color: var(--aqua); }
+.shaper__seta {
+  width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25);
+  display: flex; align-items: center; justify-content: center; transition: all .3s ease;
+}
+.shaper__item:hover h3, .shaper__item:focus-visible h3 { color: var(--coral); }
+.shaper__item:hover .shaper__seta, .shaper__item:focus-visible .shaper__seta {
+  background: var(--coral); border-color: var(--coral); color: var(--coral-ink); transform: translateX(6px);
+}
+
+.prancheta {
+  margin: 0; padding: 24px 28px; border: 1px solid rgba(127,224,214,.22); border-radius: 28px;
+  background: rgba(6,42,58,.6);
+}
+.prancheta__topo {
+  display: flex; justify-content: space-between; margin-bottom: 8px;
+  font-family: var(--mono); font-size: 12px; letter-spacing: .12em; color: var(--aqua); opacity: .8;
+}
+.prancheta__svg { width: 100%; height: auto; }
+.prancheta figcaption { margin-top: 14px; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: #8fb3b8; }
+/* As linhas se desenham quando a prancheta aparece na tela (classe .visivel, js/waves.js). */
+.js .traco { stroke-dasharray: 1600; stroke-dashoffset: 1600; }
+.js .prancheta.visivel .traco { animation: tracar 2.6s ease-out forwards; }
+@keyframes tracar { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .js .traco { stroke-dasharray: none; stroke-dashoffset: 0; }
+  .js .prancheta.visivel .traco { animation: none; }
+}
+
+/* ---------- 4. Chamada (a foto forma a onda) ---------- */
+.chamada {
+  position: relative; z-index: 4; margin-top: -150px; min-height: 820px;
+  display: flex; align-items: center; justify-content: center; text-align: center; color: #fff;
+  padding: 190px var(--gutter) calc(var(--onda) + 40px);
+}
+.chamada__camada { position: absolute; inset: 0; }
+.chamada__camada img { width: 100%; height: 100%; object-fit: cover; }
+.chamada__veu { position: absolute; inset: 0; background: rgb(3,24,36); }
+.chamada__conteudo { position: relative; max-width: 820px; }
+.chamada__titulo {
+  margin: 0 0 40px; font-weight: 700;
+  font-size: clamp(40px, 6vw, 84px); line-height: .98; letter-spacing: -0.035em;
+}
+
+/* ---------- 5. Visite ---------- */
+.visite { position: relative; padding: 112px var(--gutter) calc(var(--onda) + 60px); }
+.visite__grade { display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch; }
+.visite__card {
+  flex: 1 1 420px; padding: clamp(28px, 4vw, 48px); border-radius: 32px; background: #fff;
+  box-shadow: 0 20px 60px rgba(6,42,58,.08);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.visite__card address {
+  font-style: normal; font-size: clamp(24px, 2.6vw, 36px); font-weight: 600;
+  line-height: 1.25; letter-spacing: -0.02em; margin-bottom: 32px;
+}
+.link-forte { font-weight: 600; font-size: 16px; padding: 12px 8px; }
+.visite__foto { flex: 1 1 420px; min-width: 0; width: 100%; height: 460px; object-fit: cover; border-radius: 32px; }
+
+/* ---------- Rodapé ---------- */
+.rodape { background: var(--navy); color: var(--texto-claro); padding: 64px var(--gutter) 40px; }
+.rodape__logo { width: 100%; height: auto; opacity: .95; }
+.rodape__linha {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
+  margin-top: 40px; font-size: 14px;
+}
+.rodape a { color: var(--texto-claro); }
+.rodape a:hover { color: #fff; }
+.creditos { margin-top: 24px; font-size: 13px; color: #8fb3b8; }
+.creditos summary { cursor: pointer; width: fit-content; padding: 6px 0; }
+.creditos ul { margin: 12px 0 0; padding-left: 18px; line-height: 1.7; }
+.creditos a { color: #8fb3b8; }
+
+/* ---------- Botão flutuante (celular) ---------- */
+.zap-flutuante {
+  position: fixed; right: 16px; bottom: 16px; z-index: 30;
+  width: 56px; height: 56px; border-radius: 50%;
+  display: none; align-items: center; justify-content: center;
+  background: var(--coral); color: var(--coral-ink);
+  box-shadow: 0 10px 30px rgba(6,42,58,.35);
+}
+.zap-flutuante:hover { color: var(--coral-ink); }
+
+/* ---------- Responsivo ---------- */
+/* No desktop a foto sobe até a faixa de onda do topo e vira a crista da onda */
+@media (min-width: 901px) {
+  .oficina__foto { margin-top: calc(-1 * var(--onda)); z-index: 4; }
+  .oficina > .onda { z-index: 5; }
+}
+
+@media (max-width: 900px) {
+  :root { --onda: 110px; }
+  .oficina { min-height: 0; }
+  .oficina__texto { padding: 88px var(--gutter) 48px; }
+  .oficina__foto { min-height: 420px; }
+  .selo { left: var(--gutter); top: 84px; }
+  .shaper { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .chamada { min-height: 640px; margin-top: -110px; padding-top: 160px; }
+}
+
+@media (max-width: 720px) {
+  .nav__link { display: none; }
+  .nav__pill { padding: 4px; }
+  .topo { padding-top: 18px; }
+  .nav__logo img { height: 32px; }
+  .hero { padding-top: 120px; }
+  .numeros dt { font-size: 40px; }
+  .desenho-chamadas { display: none; }
+  .prancheta { padding: 18px; }
+  .prancheta__svg text { font-size: 24px; }
+  .visite__foto { height: 260px; }
+  .zap-flutuante { display: flex; }
+  .rodape { padding-bottom: 96px; }
+}
