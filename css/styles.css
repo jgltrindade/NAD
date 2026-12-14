@@ -241,20 +241,100 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   font-size: clamp(40px, 6vw, 84px); line-height: .98; letter-spacing: -0.035em;
 }
 
-/* ---------- 5. Visite ---------- */
-.visite { position: relative; padding: 112px var(--gutter) calc(var(--onda) + 60px); }
-.visite__grade { display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch; }
-.visite__card {
-  flex: 1 1 420px; padding: clamp(28px, 4vw, 48px); border-radius: 32px; background: #fff;
-  box-shadow: 0 20px 60px rgba(6,42,58,.08);
-  display: flex; flex-direction: column; justify-content: center;
+/* ---------- 5. Visite: passagem para a oficina ---------- */
+.visite { position: relative; padding: 112px var(--gutter) calc(var(--onda) + 72px); }
+.visite__topo { text-align: center; margin-bottom: 56px; }
+.visite__topo .titulo { margin: 0; }
+.visite__topo em { color: var(--teal); }
+
+.passagem {
+  display: flex; max-width: 1180px; margin: 0 auto;
+  filter: drop-shadow(0 30px 50px rgba(6,42,58,.22));
+  transform: rotate(-1.2deg); transition: transform .5s cubic-bezier(.2,.8,.2,1);
 }
-.visite__card address {
-  font-style: normal; font-size: clamp(24px, 2.6vw, 36px); font-weight: 600;
-  line-height: 1.25; letter-spacing: -0.02em; margin-bottom: 32px;
+.passagem:hover, .passagem:focus-within { transform: rotate(0) translateY(-4px); }
+.passagem__rotulo {
+  display: block; font-family: var(--mono); font-size: 11px; font-weight: 400;
+  letter-spacing: .16em; text-transform: uppercase;
 }
-.link-forte { font-weight: 600; font-size: 16px; padding: 12px 8px; }
-.visite__foto { flex: 1 1 420px; min-width: 0; width: 100%; height: 460px; object-fit: cover; border-radius: 32px; }
+
+.passagem__corpo {
+  position: relative; flex: 1; min-width: 0; overflow: hidden;
+  padding: clamp(28px, 4vw, 40px) clamp(24px, 4vw, 48px);
+  background: var(--navy); color: #fff; border-radius: 30px 0 0 30px;
+}
+.passagem__corpo .passagem__rotulo { color: var(--aqua); }
+.passagem__ondas { position: absolute; left: 0; bottom: 0; width: 100%; height: 200px; overflow: visible; }
+.passagem__linha {
+  fill: none; stroke: var(--aqua); stroke-width: 1.5; vector-effect: non-scaling-stroke;
+  animation: passagem-esq var(--dur) linear infinite;
+}
+.passagem__linha--dir { animation-name: passagem-dir; }
+@keyframes passagem-esq { from { transform: translateX(0); } to { transform: translateX(-1080px); } }
+@keyframes passagem-dir { from { transform: translateX(-1080px); } to { transform: translateX(0); } }
+
+.passagem__cabeca { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.passagem__cabeca img { height: 34px; width: auto; }
+.passagem__cabeca .passagem__rotulo { font-size: 12px; letter-spacing: .18em; }
+
+.passagem__rota { position: relative; display: flex; align-items: center; gap: 28px; margin: 40px 0 44px; }
+.passagem__ponto {
+  display: block; font-size: clamp(36px, 4.6vw, 56px); font-weight: 800;
+  letter-spacing: -0.04em; line-height: 1; text-transform: uppercase;
+}
+.passagem__ponto em { color: var(--aqua); text-transform: none; }
+.passagem__rota .passagem__rotulo { opacity: .85; margin-bottom: 4px; }
+.passagem__seta { width: 200px; height: 40px; flex: none; fill: none; stroke: var(--coral); stroke-width: 3; stroke-linecap: round; }
+.passagem__tracejado { stroke-dasharray: 8 8; animation: passagem-traco 1.6s linear infinite; }
+@keyframes passagem-traco { to { stroke-dashoffset: -32; } }
+
+.passagem__campos { position: relative; display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 28px; font-style: normal; }
+.passagem__campos .passagem__rotulo { opacity: .85; }
+.passagem__valor { display: block; margin-top: 8px; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
+
+.passagem__canhoto {
+  position: relative; flex: 0 0 330px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+  padding: 40px 36px; background: var(--coral); color: var(--navy); border-radius: 0 30px 30px 0;
+}
+.passagem__canhoto::before { content: ""; position: absolute; left: 0; top: 26px; bottom: 26px; border-left: 3px dashed rgba(6,42,58,.35); }
+.passagem__canhoto .passagem__rotulo { opacity: .75; }
+.passagem__furo { position: absolute; left: -22px; width: 44px; height: 44px; border-radius: 50%; background: var(--espuma); }
+.passagem__furo--a { top: -22px; }
+.passagem__furo--b { bottom: -22px; }
+.passagem__chamada { margin: 8px 0 0; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+.passagem__barras { display: block; width: 100%; height: auto; fill: var(--navy); }
+.passagem__longarina { fill: var(--coral); }
+.passagem__acoes { display: flex; flex-direction: column; gap: 10px; }
+.passagem__zap { background: rgba(255,255,255,.35); color: var(--navy); }
+.passagem__zap:hover { background: rgba(255,255,255,.55); color: var(--navy); }
+
+@media (max-width: 900px) {
+  .passagem { flex-direction: column; transform: rotate(-.6deg); }
+  .passagem__corpo { border-radius: 26px 26px 0 0; }
+  .passagem__canhoto { flex-basis: auto; border-radius: 0 0 26px 26px; padding: 36px clamp(24px, 4vw, 48px); }
+  .passagem__canhoto::before { left: 26px; right: 26px; top: 0; bottom: auto; border-left: 0; border-top: 3px dashed rgba(6,42,58,.35); }
+  .passagem__furo { top: -22px; }
+  .passagem__furo--a { left: -22px; }
+  .passagem__furo--b { left: auto; right: -22px; bottom: auto; }
+  .passagem__barras { max-width: 360px; }
+}
+@media (max-width: 720px) {
+  .passagem__rota { flex-wrap: wrap; gap: 8px 16px; margin: 32px 0; }
+  .passagem__seta { width: 110px; }
+  .passagem__cabeca img { height: 28px; }
+  .passagem__cabeca .passagem__rotulo { font-size: 10px; letter-spacing: .14em; white-space: nowrap; }
+  .passagem__campos { grid-template-columns: 1fr auto; gap: 20px; }
+  .passagem__campos > :first-child { grid-column: 1 / -1; }
+  .passagem__valor { font-size: 18px; }
+  .passagem__chamada { font-size: 22px; }
+}
+@media (max-width: 400px) {
+  .passagem__campos { grid-template-columns: 1fr; gap: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .passagem, .passagem:hover, .passagem:focus-within { transition: none; }
+  .passagem__linha, .passagem__tracejado { animation: none; }
+}
 
 /* ---------- Rodapé ---------- */
 .rodape { background: var(--navy); color: var(--texto-claro); padding: 64px var(--gutter) 40px; }
