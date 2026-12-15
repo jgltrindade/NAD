@@ -191,21 +191,14 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .shaper__lista { list-style: none; margin: 0 0 32px; padding: 0; }
 .shaper__lista li:last-child .shaper__item { border-bottom: 1px solid rgba(255,255,255,.16); }
 .shaper__item {
-  display: grid; grid-template-columns: 48px 1fr 46px; gap: 16px; align-items: center;
+  display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: center;
   padding: 22px 0; border-top: 1px solid rgba(255,255,255,.16); text-decoration: none; color: #eaf6f5;
 }
 .shaper__item:hover { color: #eaf6f5; }
 .shaper__item h3 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.02em; color: #fff; transition: color .25s ease; }
 .shaper__item p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--texto-claro); }
 .shaper__n { font-family: var(--mono); font-size: 14px; color: var(--aqua); }
-.shaper__seta {
-  width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25);
-  display: flex; align-items: center; justify-content: center; transition: all .3s ease;
-}
 .shaper__item:hover h3, .shaper__item:focus-visible h3 { color: var(--coral); }
-.shaper__item:hover .shaper__seta, .shaper__item:focus-visible .shaper__seta {
-  background: var(--coral); border-color: var(--coral); color: var(--coral-ink); transform: translateX(6px);
-}
 
 .prancheta {
   margin: 0; padding: 24px 28px; border: 1px solid rgba(127,224,214,.22); border-radius: 28px;
@@ -290,7 +283,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   box-shadow: 0 10px 30px rgba(3,24,36,.25);
   color: #fff; font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap;
 }
-.local__pino { flex: none; fill: none; stroke: var(--coral); stroke-width: 2.2; stroke-linejoin: round; }
+.local__foto { flex: none; fill: none; stroke: var(--coral); stroke-width: 2.2; stroke-linejoin: round; }
 .local__coord {
   padding-left: 10px; border-left: 1px solid rgba(255,255,255,.25);
   font-family: var(--mono); font-size: 11px; font-weight: 400; letter-spacing: .06em; color: var(--aqua);
