@@ -1,6 +1,19 @@
 # NAD · site
 
+![NAD: pranchas feitas à mão para a sua onda](portfolio/00-capa.jpg)
+
 Site de uma página da NAD, que faz pranchas de surf e stand up artesanais em Florianópolis. O layout segue o mock-up "Maré".
+
+**No ar:** https://jgltrindade.github.io/NAD/
+
+## Imagens
+
+| | |
+|---|---|
+| ![Navegador e celular](portfolio/01-navegador-e-celular.jpg) | ![Três telas no celular](portfolio/02-celulares.jpg) |
+| ![Prancheta do shaper com a prancha em 3D](portfolio/04-prancheta-3d.jpg) | ![Passagem para a oficina](portfolio/06-passagem.jpg) |
+
+Todas as imagens ficam em `portfolio/`: as composições na raiz da pasta e as capturas de cada seção, no computador (2880 × 1800) e no celular (1170 × 2532), em `portfolio/capturas/`.
 
 ## Estrutura
 
@@ -13,7 +26,9 @@ Site de uma página da NAD, que faz pranchas de surf e stand up artesanais em Fl
 | `assets/fotos/web/` | Fotos otimizadas em WebP, com 800 px e 1600 px de largura |
 | `assets/favicon.svg`, `apple-touch-icon.png`, `og-image.jpg` | Ícone da aba, ícone do celular e imagem de compartilhamento |
 | `assets/fotos/CREDITOS.md` | Autores e licenças das fotos (também listados no rodapé) |
+| `js/prancha-3d.js` | A prancha em 3D da seção "Na prancheta do shaper", que gira com arraste e setas |
 | `mockups/` | Os mock-ups de design, que não são usados pelo site |
+| `portfolio/` | Capa do projeto, composições e capturas para portfólio, que não são usadas pelo site |
 | `tools/servidor-local.js` | Servidor local para testar o site |
 
 ## Ver no computador
