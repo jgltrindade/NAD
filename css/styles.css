@@ -324,6 +324,17 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .passagem__chamada { margin: 8px 0 0; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
 .passagem__barras { display: block; width: 100%; height: auto; fill: var(--navy); }
 .passagem__longarina { fill: var(--coral); }
+/* O código de barras "toca" como um áudio: as barras pulsam e o trecho já tocado fica mais forte. */
+#passagem-audio rect {
+  transform-box: fill-box; transform-origin: center;
+  animation: passagem-nivel var(--t) ease-in-out var(--d) infinite alternate;
+}
+@keyframes passagem-nivel { from { transform: scaleY(1); } to { transform: scaleY(var(--min)); } }
+.passagem__audio--fundo { opacity: .45; }
+.passagem__progresso { transform-box: view-box; transform-origin: 0 0; animation: passagem-progresso 9s linear infinite; }
+.passagem__cabeca { fill: var(--navy); animation: passagem-cabeca 9s linear infinite; }
+@keyframes passagem-progresso { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes passagem-cabeca { from { transform: translateX(0); } to { transform: translateX(320px); } }
 .passagem__acoes { display: flex; flex-direction: column; gap: 10px; }
 .passagem__zap { background: rgba(255,255,255,.35); color: var(--navy); }
 .passagem__zap:hover { background: rgba(255,255,255,.55); color: var(--navy); }
@@ -352,7 +363,8 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 }
 @media (prefers-reduced-motion: reduce) {
   .passagem, .passagem:hover, .passagem:focus-within { transition: none; }
-  .passagem__linha, .passagem__tracejado { animation: none; }
+  .passagem__linha, .passagem__tracejado, #passagem-audio rect, .passagem__progresso { animation: none; }
+  .passagem__cabeca { display: none; }
 }
 
 /* ---------- Rodapé ---------- */
