@@ -226,6 +226,45 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   .js .prancheta.visivel .traco { animation: none; }
 }
 
+/* Versão 3D da prancheta (js/prancha-3d.js): arame da prancha que gira na horizontal */
+.p3d-palco { position: relative; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; border-radius: 12px; }
+.p3d-palco--arrastando { cursor: grabbing; }
+.p3d-palco:focus-visible { outline: 2px solid var(--coral); outline-offset: 6px; }
+.p3d { display: block; width: 100%; height: auto; overflow: visible; }
+.p3d-corpo { fill: rgba(127,224,214,.07); stroke: none; }
+.p3d-costela, .p3d-longa, .p3d-quilha { fill: none; stroke: var(--aqua); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.p3d-longa { stroke-width: 1.6; }
+.p3d-longa--deck { stroke-dasharray: 6 6; stroke-width: 1.2; }
+.p3d-longa--fundo { stroke-width: 1; }
+.p3d-quilha { stroke-width: 1.4; fill: rgba(127,224,214,.08); }
+.p3d-logo { fill: var(--aqua); opacity: .9; }
+.p3d-chamada line { stroke: var(--coral); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+.p3d-chamada circle { fill: var(--coral); }
+.p3d-chamada text { font-family: var(--mono); font-size: 13px; letter-spacing: 1.5px; fill: var(--aqua); text-anchor: middle; }
+.p3d-rodape { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin-top: 8px; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; color: var(--aqua); }
+.p3d-dica { display: inline-flex; align-items: center; gap: 8px; color: #8fb3b8; }
+.p3d-medidas, .p3d-dica { white-space: nowrap; }
+/* Dica de arraste (js/prancha-3d.js): um dedo desliza para os lados e a prancha gira junto */
+.p3d-mao {
+  position: absolute; left: 50%; top: 58%; pointer-events: none; opacity: 0;
+  display: flex; align-items: center; gap: 10px;
+  transform: translate(-50%, -50%) translateX(var(--x, 0px));
+}
+.p3d-mao__dedo {
+  position: relative; width: 30px; height: 30px; border-radius: 50%;
+  background: rgba(255,255,255,.92); box-shadow: 0 6px 18px rgba(3,24,36,.45);
+}
+.p3d-mao__dedo::after {
+  content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 2px solid rgba(255,255,255,.55);
+  animation: p3d-toque 1.1s ease-out infinite;
+}
+@keyframes p3d-toque { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
+.p3d-mao__seta { width: 22px; height: 22px; fill: none; stroke: var(--coral); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 720px) {
+  .p3d-chamada text { font-size: 26px; }
+  .p3d-rodape { font-size: 11px; }
+}
+
 /* ---------- 4. Chamada (a foto forma a onda) ---------- */
 .chamada {
   position: relative; z-index: 4; margin-top: -150px; min-height: 820px;
