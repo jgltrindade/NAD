@@ -28,7 +28,8 @@ em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:40
 .vb-main{position:relative;flex:1;background:#062a3a;border-radius:30px 0 0 30px;padding:40px 48px;overflow:hidden;color:#fff}
 .vb-stub{position:relative;width:330px;background:#ff6b4a;border-radius:0 30px 30px 0;padding:40px 36px;color:#062a3a;display:flex;flex-direction:column;justify-content:space-between}
 .vb-stub::before{content:"";position:absolute;left:0;top:26px;bottom:26px;border-left:3px dashed rgba(6,42,58,.35)}
-.vb-notch{position:absolute;left:-22px;width:44px;height:44px;border-radius:50%;background:#f3f8f7}
+.vb-main{-webkit-mask:radial-gradient(circle at 100% 0, transparent 22px, #000 22.5px) top / 100% 51% no-repeat,radial-gradient(circle at 100% 100%, transparent 22px, #000 22.5px) bottom / 100% 51% no-repeat;mask:radial-gradient(circle at 100% 0, transparent 22px, #000 22.5px) top / 100% 51% no-repeat,radial-gradient(circle at 100% 100%, transparent 22px, #000 22.5px) bottom / 100% 51% no-repeat}
+.vb-stub{-webkit-mask:radial-gradient(circle at 0 0, transparent 22px, #000 22.5px) top / 100% 51% no-repeat,radial-gradient(circle at 0 100%, transparent 22px, #000 22.5px) bottom / 100% 51% no-repeat;mask:radial-gradient(circle at 0 0, transparent 22px, #000 22.5px) top / 100% 51% no-repeat,radial-gradient(circle at 0 100%, transparent 22px, #000 22.5px) bottom / 100% 51% no-repeat}
 @keyframes vb-dash{to{stroke-dashoffset:-32}}
 @media (prefers-reduced-motion:reduce){.mr-a,.mr-b,.mr-c,.vt-anim{animation:none!important}}
 </style>
@@ -58,7 +59,7 @@ em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:40
         </div>
         <div style="position: relative; display: flex; align-items: center; gap: 28px; margin: 40px 0 44px">
           <div><div class="mono" style="font-size: 11px; letter-spacing: .16em; color: #7fe0d6; opacity: .85">DE</div><div style="font-size: 56px; font-weight: 800; letter-spacing: -0.04em; line-height: 1">VOCÊ</div></div>
-          <svg aria-hidden="true" viewBox="0 0 200 40" width="200" height="40"><path class="vt-anim" d="M0 20 C25 4 50 36 75 20 S125 4 150 20 S185 30 200 20" fill="none" stroke="#ff6b4a" stroke-width="3" stroke-dasharray="8 8" style="animation: vb-dash 1.6s linear infinite"/><path d="M188 12 L200 20 L188 28" fill="none" stroke="#ff6b4a" stroke-width="3" stroke-linecap="round"/></svg>
+          <svg aria-hidden="true" viewBox="0 0 200 40" width="200" height="40" style="overflow: visible"><path class="vt-anim" d="M0 20 C25 4 50 36 75 20 S125 4 150 20 S185 30 200 20" fill="none" stroke="#ff6b4a" stroke-width="3" stroke-dasharray="8 8" style="animation: vb-dash 1.6s linear infinite"/><path d="M188 12 L200 20 L188 28" transform="translate(7.5 -5) rotate(-33.7 200 20)" stroke-linejoin="round" fill="none" stroke="#ff6b4a" stroke-width="3" stroke-linecap="round"/></svg>
           <div><div class="mono" style="font-size: 11px; letter-spacing: .16em; color: #7fe0d6; opacity: .85">PARA</div><div style="font-size: 56px; font-weight: 800; letter-spacing: -0.04em; line-height: 1">OFICINA <em style="color: #7fe0d6; font-weight: 400">NAD</em></div></div>
         </div>
         <div style="position: relative; display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 28px">
@@ -68,7 +69,6 @@ em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:40
         </div>
       </div>
       <div class="vb-stub">
-        <span class="vb-notch" style="top: -22px"></span><span class="vb-notch" style="bottom: -22px"></span>
         <div>
           <div class="mono" style="font-size: 11px; letter-spacing: .16em; opacity: .75">EMBARQUE</div>
           <div style="margin-top: 8px; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1">Chama no WhatsApp e combina a visita</div>

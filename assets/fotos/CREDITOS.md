@@ -14,3 +14,6 @@ Fotos usadas nos mock-ups. Para o site final, mantenha estes créditos ou troque
 | surfista-contraluz.jpg | Surfer at sunset (15709034809).jpg | François Bianco | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Surfer_at_sunset_(15709034809).jpg |
 | praia-nuvens-surfista.jpg | Cox Bay Surfing 6991.jpg | ImagePerson | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Cox_Bay_Surfing_6991.jpg |
 | pranchas-bordas.jpg | Detail of Surfboards - Surf Shop - La Paz - Baja California Sur - 04 (23524273160).jpg | Adam Jones from Kelowna, BC, Canada | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Detail_of_Surfboards_-_Surf_Shop_-_La_Paz_-_Baja_California_Sur_-_04_(23524273160).jpg |
+| morro-das-pedras-surf.jpg | Surf Morro das Pedras.JPG | Adriano Tormena | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Surf_Morro_das_Pedras.JPG |
+| praia-mole-galheta.jpg | Mole e Galheta.jpg | Papa Pic | CC0 | https://commons.wikimedia.org/wiki/File:Mole_e_Galheta.jpg |
+| aerea-floripa.jpg | Beach in Santa Catarina (4400730679).jpg (recortada em retrato) | Francisco Anzola | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Beach_in_Santa_Catarina_(4400730679).jpg |

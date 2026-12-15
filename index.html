@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;600&display=swap">
-  <link rel="preload" as="image" href="assets/fotos/web/onda-tubo-azul-1600.webp" imagesrcset="assets/fotos/web/onda-tubo-azul-800.webp 800w, assets/fotos/web/onda-tubo-azul-1600.webp 1600w" imagesizes="100vw">
+  <link rel="preload" as="image" href="assets/fotos/web/morro-das-pedras-surf-1600.webp" imagesrcset="assets/fotos/web/morro-das-pedras-surf-800.webp 800w, assets/fotos/web/morro-das-pedras-surf-1600.webp 1600w, assets/fotos/web/morro-das-pedras-surf-2400.webp 2400w, assets/fotos/web/morro-das-pedras-surf-3200.webp 3200w" imagesizes="max(100vw, 150vh)">
   <link rel="stylesheet" href="css/styles.css">
 
   <script type="application/ld+json">
@@ -72,10 +72,10 @@
     <!-- 1. Hero -->
     <section class="hero" id="inicio">
       <img class="hero__foto"
-           src="assets/fotos/web/onda-tubo-azul-1600.webp"
-           srcset="assets/fotos/web/onda-tubo-azul-800.webp 800w, assets/fotos/web/onda-tubo-azul-1600.webp 1600w"
-           sizes="100vw" width="1600" height="1068" fetchpriority="high"
-           alt="Surfista dentro de um tubo de onda azul">
+           src="assets/fotos/web/morro-das-pedras-surf-1600.webp"
+           srcset="assets/fotos/web/morro-das-pedras-surf-800.webp 800w, assets/fotos/web/morro-das-pedras-surf-1600.webp 1600w, assets/fotos/web/morro-das-pedras-surf-2400.webp 2400w, assets/fotos/web/morro-das-pedras-surf-3200.webp 3200w"
+           sizes="max(100vw, 150vh)" width="1600" height="1067" fetchpriority="high"
+           alt="Surfista numa onda verde no Morro das Pedras, em Florianópolis">
       <div class="hero__veu"></div>
       <div class="hero__conteudo">
         <p class="eyebrow eyebrow--claro">
@@ -89,6 +89,7 @@
           <a class="btn btn--contorno" href="#pranchas">Ver pranchas</a>
         </div>
       </div>
+      <p class="local local--hero"><svg class="local__pino" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="M12 22s-7.5-6.6-7.5-12.2a7.5 7.5 0 0 1 15 0C19.5 15.4 12 22 12 22Z"></path><circle cx="12" cy="9.8" r="2.6"></circle></svg><span class="local__nome">Morro das Pedras</span><span class="local__coord">27°43′S 48°30′W</span></p>
       <div class="onda" data-cor="#f3f8f7"></div>
     </section>
 
@@ -105,10 +106,10 @@
         </dl>
       </div>
       <figure class="oficina__foto" data-borda-onda="#inicio > .onda">
-        <img src="assets/fotos/web/aerea-praia-girada-1600.webp"
-             srcset="assets/fotos/web/aerea-praia-girada-800.webp 800w, assets/fotos/web/aerea-praia-girada-1600.webp 1600w"
-             sizes="(min-width: 900px) 50vw, 100vw" width="1600" height="1199" loading="lazy"
-             alt="Vista aérea de uma praia, com a areia à esquerda e as ondas à direita">
+        <img src="assets/fotos/web/aerea-floripa-1600.webp"
+             srcset="assets/fotos/web/aerea-floripa-800.webp 800w, assets/fotos/web/aerea-floripa-1600.webp 1600w"
+             sizes="(min-width: 900px) 50vw, 100vw" width="1600" height="2133" loading="lazy" style="object-position: 50% 65%"
+             alt="Vista aérea da Praia do Moçambique, em Florianópolis, com as ondas chegando na areia">
         <!-- Bolhas que aparecem uma a uma conforme a página desce (js/waves.js) -->
         <figcaption>
           <ul class="bolhas">
@@ -122,6 +123,7 @@
             <li class="bolha bolha--dir" style="--y: 1; --x: 60px"><span class="selo">Orçamento direto no WhatsApp</span></li>
           </ul>
         </figcaption>
+        <p class="local local--oficina"><svg class="local__pino" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="M12 22s-7.5-6.6-7.5-12.2a7.5 7.5 0 0 1 15 0C19.5 15.4 12 22 12 22Z"></path><circle cx="12" cy="9.8" r="2.6"></circle></svg><span class="local__nome">Praia do Moçambique</span><span class="local__coord">27°33′S 48°26′W</span></p>
       </figure>
       <div class="onda" data-cor="#062a3a" data-grade></div>
     </section>
@@ -204,17 +206,18 @@
     <!-- 4. Chamada para o WhatsApp (a própria foto forma a onda) -->
     <section class="chamada" data-onda-foto aria-labelledby="chamada-titulo">
       <div class="chamada__camada" style="clip-path: url(#clip-foto-1)" aria-hidden="true">
-        <img src="assets/fotos/web/aerea-ondas-areia-1600.webp" srcset="assets/fotos/web/aerea-ondas-areia-800.webp 800w, assets/fotos/web/aerea-ondas-areia-1600.webp 1600w" sizes="100vw" width="1600" height="899" loading="lazy" alt="">
+        <img src="assets/fotos/web/praia-mole-galheta-1600.webp" srcset="assets/fotos/web/praia-mole-galheta-800.webp 800w, assets/fotos/web/praia-mole-galheta-1600.webp 1600w, assets/fotos/web/praia-mole-galheta-2400.webp 2400w" sizes="100vw" width="1600" height="900" loading="lazy" alt="">
         <span class="chamada__veu" style="opacity: 0.8"></span>
       </div>
       <div class="chamada__camada" style="clip-path: url(#clip-foto-2)" aria-hidden="true">
-        <img src="assets/fotos/web/aerea-ondas-areia-1600.webp" srcset="assets/fotos/web/aerea-ondas-areia-800.webp 800w, assets/fotos/web/aerea-ondas-areia-1600.webp 1600w" sizes="100vw" width="1600" height="899" loading="lazy" alt="">
+        <img src="assets/fotos/web/praia-mole-galheta-1600.webp" srcset="assets/fotos/web/praia-mole-galheta-800.webp 800w, assets/fotos/web/praia-mole-galheta-1600.webp 1600w, assets/fotos/web/praia-mole-galheta-2400.webp 2400w" sizes="100vw" width="1600" height="900" loading="lazy" alt="">
         <span class="chamada__veu" style="opacity: 0.68"></span>
       </div>
       <div class="chamada__camada" style="clip-path: url(#clip-foto-3)">
-        <img src="assets/fotos/web/aerea-ondas-areia-1600.webp" srcset="assets/fotos/web/aerea-ondas-areia-800.webp 800w, assets/fotos/web/aerea-ondas-areia-1600.webp 1600w" sizes="100vw" width="1600" height="899" loading="lazy" alt="Vista aérea de ondas e areia">
+        <img src="assets/fotos/web/praia-mole-galheta-1600.webp" srcset="assets/fotos/web/praia-mole-galheta-800.webp 800w, assets/fotos/web/praia-mole-galheta-1600.webp 1600w, assets/fotos/web/praia-mole-galheta-2400.webp 2400w" sizes="100vw" width="1600" height="900" loading="lazy" alt="Praia Mole e Praia da Galheta vistas do alto, em Florianópolis">
         <span class="chamada__veu" style="opacity: 0.55"></span>
       </div>
+      <p class="local local--chamada"><svg class="local__pino" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="M12 22s-7.5-6.6-7.5-12.2a7.5 7.5 0 0 1 15 0C19.5 15.4 12 22 12 22Z"></path><circle cx="12" cy="9.8" r="2.6"></circle></svg><span class="local__nome">Praia Mole e Galheta</span><span class="local__coord">27°36′S 48°26′W</span></p>
       <div class="chamada__conteudo">
         <h2 class="chamada__titulo" id="chamada-titulo">Sua próxima prancha começa <em>numa conversa.</em></h2>
         <a class="btn btn--white btn--lg" href="https://wa.me/5548984047260" target="_blank" rel="noopener">
@@ -248,7 +251,7 @@
             </div>
             <div class="passagem__rota">
               <div><span class="passagem__rotulo">De</span><strong class="passagem__ponto">Você</strong></div>
-              <svg class="passagem__seta" aria-hidden="true" viewBox="0 0 200 40"><path class="passagem__tracejado" d="M0 20 C25 4 50 36 75 20 S125 4 150 20 S185 30 200 20"></path><path d="M188 12 L200 20 L188 28"></path></svg>
+              <svg class="passagem__seta" aria-hidden="true" viewBox="0 0 200 40"><path class="passagem__tracejado" d="M0 20 C25 4 50 36 75 20 S125 4 150 20 S185 30 200 20"></path><path d="M188 12 L200 20 L188 28" transform="translate(7.5 -5) rotate(-33.7 200 20)"></path></svg>
               <div><span class="passagem__rotulo">Para</span><strong class="passagem__ponto">Oficina <em>NAD</em></strong></div>
             </div>
             <address class="passagem__campos">
@@ -258,7 +261,6 @@
             </address>
           </div>
           <div class="passagem__canhoto">
-            <span class="passagem__furo passagem__furo--a" aria-hidden="true"></span><span class="passagem__furo passagem__furo--b" aria-hidden="true"></span>
             <div>
               <span class="passagem__rotulo">Embarque</span>
               <p class="passagem__chamada">Chama no WhatsApp e combina a visita</p>
@@ -285,12 +287,9 @@
       <details class="creditos">
         <summary>Créditos das fotos</summary>
         <ul>
-          <li>Tubo azul: “Teahupoo1”, The Last Minute, <a href="https://commons.wikimedia.org/wiki/File:Teahupoo1.jpg" rel="noopener">CC BY 2.0</a></li>
-          <li>Praia vista de cima: Pedro Gabriel Miziara, <a href="https://commons.wikimedia.org/wiki/File:Top_view_of_waves_on_a_beach_(Unsplash).jpg" rel="noopener">CC0</a> (girada)</li>
-          <li>Surfista no tubo: Steve Hillebrand, USFWS, <a href="https://commons.wikimedia.org/wiki/File:Surfer_crouches_low_in_the_barrel_of_a_wave.jpg" rel="noopener">domínio público</a></li>
-          <li>Stand up paddle: Bill Ebbesen, <a href="https://commons.wikimedia.org/wiki/File:Woman_stand_up_paddle_surfing.jpg" rel="noopener">CC BY 3.0</a></li>
-          <li>Pranchas: Adam Jones, <a href="https://commons.wikimedia.org/wiki/File:Detail_of_Surfboards_-_Surf_Shop_-_La_Paz_-_Baja_California_Sur_-_04_(23524273160).jpg" rel="noopener">CC BY-SA 2.0</a></li>
-          <li>Ondas e areia: Lance Asper, <a href="https://commons.wikimedia.org/wiki/File:Ocean_waves_drone_view_of_Palm_Coast_beach.jpg" rel="noopener">CC0</a></li>
+          <li>Morro das Pedras: Adriano Tormena, <a href="https://commons.wikimedia.org/wiki/File:Surf_Morro_das_Pedras.JPG" rel="noopener">CC BY-SA 3.0</a></li>
+          <li>Praia do Moçambique: Francisco Anzola, <a href="https://commons.wikimedia.org/wiki/File:Beach_in_Santa_Catarina_(4400730679).jpg" rel="noopener">CC BY 2.0</a> (recortada)</li>
+          <li>Praia Mole e Galheta: Papa Pic, <a href="https://commons.wikimedia.org/wiki/File:Mole_e_Galheta.jpg" rel="noopener">CC0</a></li>
         </ul>
       </details>
     </div>

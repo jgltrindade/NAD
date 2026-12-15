@@ -241,6 +241,25 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   font-size: clamp(40px, 6vw, 84px); line-height: .98; letter-spacing: -0.035em;
 }
 
+/* ---------- Etiqueta de local nas fotos (qual praia é) ---------- */
+.local {
+  position: absolute; z-index: 3; margin: 0;
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 8px 14px 8px 10px; border-radius: 999px;
+  background: rgba(6,42,58,.5); border: 1px solid rgba(255,255,255,.16);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(3,24,36,.25);
+  color: #fff; font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap;
+}
+.local__pino { flex: none; fill: none; stroke: var(--coral); stroke-width: 2.2; stroke-linejoin: round; }
+.local__coord {
+  padding-left: 10px; border-left: 1px solid rgba(255,255,255,.25);
+  font-family: var(--mono); font-size: 11px; font-weight: 400; letter-spacing: .06em; color: var(--aqua);
+}
+.local--hero { right: max(var(--gutter), calc((100vw - var(--max)) / 2)); bottom: calc(var(--onda) + 24px); }
+.local--oficina { right: 24px; top: calc(var(--onda) + 8px); }
+.local--chamada { right: max(var(--gutter), calc((100vw - var(--max)) / 2)); bottom: calc(var(--onda) + 28px); }
+
 /* ---------- 5. Visite: passagem para a oficina ---------- */
 .visite { position: relative; padding: 112px var(--gutter) calc(var(--onda) + 72px); }
 .visite__topo { text-align: center; margin-bottom: 56px; }
@@ -284,7 +303,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 }
 .passagem__ponto em { color: var(--aqua); text-transform: none; }
 .passagem__rota .passagem__rotulo { opacity: .85; margin-bottom: 4px; }
-.passagem__seta { width: 200px; height: 40px; flex: none; fill: none; stroke: var(--coral); stroke-width: 3; stroke-linecap: round; }
+.passagem__seta { width: 200px; height: 40px; flex: none; overflow: visible; fill: none; stroke: var(--coral); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .passagem__tracejado { stroke-dasharray: 8 8; animation: passagem-traco 1.6s linear infinite; }
 @keyframes passagem-traco { to { stroke-dashoffset: -32; } }
 
@@ -298,9 +317,10 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 }
 .passagem__canhoto::before { content: ""; position: absolute; left: 0; top: 26px; bottom: 26px; border-left: 3px dashed rgba(6,42,58,.35); }
 .passagem__canhoto .passagem__rotulo { opacity: .75; }
-.passagem__furo { position: absolute; left: -22px; width: 44px; height: 44px; border-radius: 50%; background: var(--espuma); }
-.passagem__furo--a { top: -22px; }
-.passagem__furo--b { bottom: -22px; }
+/* Furos da passagem: recortes vazados (máscara) dos dois lados da linha picotada; a sombra acompanha o recorte */
+.passagem { --furo: 22px; }
+.passagem__corpo { -webkit-mask: radial-gradient(circle at 100% 0, transparent var(--furo), #000 calc(var(--furo) + .5px)) top / 100% 51% no-repeat, radial-gradient(circle at 100% 100%, transparent var(--furo), #000 calc(var(--furo) + .5px)) bottom / 100% 51% no-repeat; mask: radial-gradient(circle at 100% 0, transparent var(--furo), #000 calc(var(--furo) + .5px)) top / 100% 51% no-repeat, radial-gradient(circle at 100% 100%, transparent var(--furo), #000 calc(var(--furo) + .5px)) bottom / 100% 51% no-repeat; }
+.passagem__canhoto { -webkit-mask: radial-gradient(circle at 0 0, transparent var(--furo), #000 calc(var(--furo) + .5px)) top / 100% 51% no-repeat, radial-gradient(circle at 0 100%, transparent var(--furo), #000 calc(var(--furo) + .5px)) bottom / 100% 51% no-repeat; mask: radial-gradient(circle at 0 0, transparent var(--furo), #000 calc(var(--furo) + .5px)) top / 100% 51% no-repeat, radial-gradient(circle at 0 100%, transparent var(--furo), #000 calc(var(--furo) + .5px)) bottom / 100% 51% no-repeat; }
 .passagem__chamada { margin: 8px 0 0; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
 .passagem__barras { display: block; width: 100%; height: auto; fill: var(--navy); }
 .passagem__longarina { fill: var(--coral); }
@@ -313,9 +333,8 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   .passagem__corpo { border-radius: 26px 26px 0 0; }
   .passagem__canhoto { flex-basis: auto; border-radius: 0 0 26px 26px; padding: 36px clamp(24px, 4vw, 48px); }
   .passagem__canhoto::before { left: 26px; right: 26px; top: 0; bottom: auto; border-left: 0; border-top: 3px dashed rgba(6,42,58,.35); }
-  .passagem__furo { top: -22px; }
-  .passagem__furo--a { left: -22px; }
-  .passagem__furo--b { left: auto; right: -22px; bottom: auto; }
+  .passagem__corpo { -webkit-mask: radial-gradient(circle at 0 100%, transparent var(--furo), #000 calc(var(--furo) + .5px)) left / 51% 100% no-repeat, radial-gradient(circle at 100% 100%, transparent var(--furo), #000 calc(var(--furo) + .5px)) right / 51% 100% no-repeat; mask: radial-gradient(circle at 0 100%, transparent var(--furo), #000 calc(var(--furo) + .5px)) left / 51% 100% no-repeat, radial-gradient(circle at 100% 100%, transparent var(--furo), #000 calc(var(--furo) + .5px)) right / 51% 100% no-repeat; }
+  .passagem__canhoto { -webkit-mask: radial-gradient(circle at 0 0, transparent var(--furo), #000 calc(var(--furo) + .5px)) left / 51% 100% no-repeat, radial-gradient(circle at 100% 0, transparent var(--furo), #000 calc(var(--furo) + .5px)) right / 51% 100% no-repeat; mask: radial-gradient(circle at 0 0, transparent var(--furo), #000 calc(var(--furo) + .5px)) left / 51% 100% no-repeat, radial-gradient(circle at 100% 0, transparent var(--furo), #000 calc(var(--furo) + .5px)) right / 51% 100% no-repeat; }
   .passagem__barras { max-width: 360px; }
 }
 @media (max-width: 720px) {
@@ -391,5 +410,10 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   .prancheta__svg text { font-size: 24px; }
   .visite__foto { height: 260px; }
   .zap-flutuante { display: flex; }
+  .local { font-size: 13px; padding: 7px 12px 7px 9px; gap: 8px; }
+  .local__coord { display: none; }
+  .local--hero, .local--chamada { right: auto; left: var(--gutter); }
+  .local--oficina { right: auto; left: 16px; top: 84px; }
+  .oficina__foto:has(.local) .bolhas { --topo: 136px; }
   .rodape { padding-bottom: 96px; }
 }
