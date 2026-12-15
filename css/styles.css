@@ -332,9 +332,9 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 @keyframes passagem-nivel { from { transform: scaleY(1); } to { transform: scaleY(var(--min)); } }
 .passagem__audio--fundo { opacity: .45; }
 .passagem__progresso { transform-box: view-box; transform-origin: 0 0; animation: passagem-progresso 9s linear infinite; }
-.passagem__cabeca { fill: var(--navy); animation: passagem-cabeca 9s linear infinite; }
+.passagem__agulha { fill: var(--navy); animation: passagem-agulha 9s linear infinite; }
 @keyframes passagem-progresso { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes passagem-cabeca { from { transform: translateX(0); } to { transform: translateX(320px); } }
+@keyframes passagem-agulha { from { transform: translateX(0); } to { transform: translateX(320px); } }
 .passagem__acoes { display: flex; flex-direction: column; gap: 10px; }
 .passagem__zap { background: rgba(255,255,255,.35); color: var(--navy); }
 .passagem__zap:hover { background: rgba(255,255,255,.55); color: var(--navy); }
@@ -364,7 +364,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 @media (prefers-reduced-motion: reduce) {
   .passagem, .passagem:hover, .passagem:focus-within { transition: none; }
   .passagem__linha, .passagem__tracejado, #passagem-audio rect, .passagem__progresso { animation: none; }
-  .passagem__cabeca { display: none; }
+  .passagem__agulha { display: none; }
 }
 
 /* ---------- Rodapé ---------- */
